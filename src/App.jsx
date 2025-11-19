@@ -1,147 +1,57 @@
-import React, { Suspense, lazy, useState } from 'react';
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
-import { ThemeProvider, CssBaseline, CircularProgress, Box } from '@mui/material';
-import ErrorBoundary from './components/ErrorBoundary';
-import Layout from './components/Layout';
-import professionalTheme from './theme/professionalTheme';
-import Login from './pages/Login';
-import RegistrationScreen from './pages/RegistrationScreen';
-import AuthProvider from './context/AuthContext'; 
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { AuthProvider } from './context/AuthContext';
 import ProtectedRoute from './components/ProtectedRoute';
-
-const Home = lazy(() => import('./pages/Home'));
-const Insights = lazy(() => import('./pages/Insights'));
-const About = lazy(() => import('./pages/About'));
-const Contact = lazy(() => import('./pages/Contact'));
-const Consulting = lazy(() => import('./pages/Consulting'));
-const Research = lazy(() => import('./pages/Research'));
-const Pricing = lazy(() => import('./pages/Pricing'));
-const NotFound = lazy(() => import('./pages/NotFound'));
-const UserDetails = lazy(() => import('./pages/ViewUser'));
-const UpdateUser = lazy(() => import('./pages/UpdateUser'));
-const UsersList = lazy(() => import('./pages/UsersList'));
+import Navbar from './components/Navbar';
+import Footer from './components/Footer';
+import Home from './pages/Home';
+import CourseDetail from './pages/CourseDetail';
+import Login from './pages/Login';
+import Signup from './pages/Signup';
+import Dashboard from './pages/Dashboard';
+import Profile from './pages/Profile';
+import About from './pages/About';
+import Contact from './pages/Contact';
+import FAQ from './pages/FAQ';
+import Privacy from './pages/Privacy';
 
 function App() {
-  const [snackbar, setSnackbar] = useState({ open: false, message: '', severity: 'success' });
-  const showSnackbar = (message, severity = 'success') => {
-    setSnackbar({ open: true, message, severity });
-  };
-  const handleCloseSnackbar = () => setSnackbar({ ...snackbar, open: false });
-
   return (
-    <ThemeProvider theme={professionalTheme}>
-      <CssBaseline />
-      <ErrorBoundary>
-        <BrowserRouter>
-          <AuthProvider showSnackbar={showSnackbar} handleCloseSnackbar={handleCloseSnackbar}>
-            <Suspense fallback={<Box sx={{ display: 'flex', justifyContent: 'center', p: 4 }}><CircularProgress /></Box>}>
-              <Routes>
-                {}
-                <Route path="/login" element={<Login />} />
-                <Route path="/signup" element={<RegistrationScreen />} />
-
-                {}
-                <Route path="/user/:id" element={
+    <Router>
+      <AuthProvider>
+        <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
+          <Navbar />
+          <main style={{ flex: 1 }}>
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/course/:id" element={<CourseDetail />} />
+              <Route path="/login" element={<Login />} />
+              <Route path="/signup" element={<Signup />} />
+              <Route path="/about" element={<About />} />
+              <Route path="/contact" element={<Contact />} />
+              <Route path="/faq" element={<FAQ />} />
+              <Route path="/privacy" element={<Privacy />} />
+              <Route 
+                path="/dashboard" 
+                element={
                   <ProtectedRoute>
-                    <Layout showSnackbar={showSnackbar} handleCloseSnackbar={handleCloseSnackbar} snackbar={snackbar}>
-                      <UserDetails />
-                    </Layout>
+                    <Dashboard />
                   </ProtectedRoute>
-                } />
-                <Route path="/update-user/:id" element={
+                } 
+              />
+              <Route 
+                path="/profile" 
+                element={
                   <ProtectedRoute>
-                    <Layout showSnackbar={showSnackbar} handleCloseSnackbar={handleCloseSnackbar} snackbar={snackbar}>
-                      <UpdateUser />
-                    </Layout>
+                    <Profile />
                   </ProtectedRoute>
-                } />
-                <Route
-                  path="/"
-                  element={
-                    <ProtectedRoute>
-                      <Layout showSnackbar={showSnackbar} handleCloseSnackbar={handleCloseSnackbar} snackbar={snackbar}>
-                        <Home />
-                      </Layout>
-                    </ProtectedRoute>
-                  }
-                />
-                <Route
-                  path="/users"
-                  element={
-                    <ProtectedRoute>
-                      <Layout showSnackbar={showSnackbar} handleCloseSnackbar={handleCloseSnackbar} snackbar={snackbar}>
-                        <UsersList />
-                      </Layout>
-                    </ProtectedRoute>
-                  }
-                />
-                <Route
-                  path="/insights/*"
-                  element={
-                    <ProtectedRoute>
-                      <Layout showSnackbar={showSnackbar} handleCloseSnackbar={handleCloseSnackbar} snackbar={snackbar}>
-                        <Insights />
-                      </Layout>
-                    </ProtectedRoute>
-                  }
-                />
-                <Route
-                  path="/about"
-                  element={
-                    <ProtectedRoute>
-                      <Layout showSnackbar={showSnackbar} handleCloseSnackbar={handleCloseSnackbar} snackbar={snackbar}>
-                        <About />
-                      </Layout>
-                    </ProtectedRoute>
-                  }
-                />
-                <Route
-                  path="/contact"
-                  element={
-                    <ProtectedRoute>
-                      <Layout showSnackbar={showSnackbar} handleCloseSnackbar={handleCloseSnackbar} snackbar={snackbar}>
-                        <Contact showSnackbar={showSnackbar} />
-                      </Layout>
-                    </ProtectedRoute>
-                  }
-                />
-                <Route
-                  path="/consulting"
-                  element={
-                    <ProtectedRoute>
-                      <Layout showSnackbar={showSnackbar} handleCloseSnackbar={handleCloseSnackbar} snackbar={snackbar}>
-                        <Consulting />
-                      </Layout>
-                    </ProtectedRoute>
-                  }
-                />
-                <Route
-                  path="/research"
-                  element={
-                    <ProtectedRoute>
-                      <Layout showSnackbar={showSnackbar} handleCloseSnackbar={handleCloseSnackbar} snackbar={snackbar}>
-                        <Research />
-                      </Layout>
-                    </ProtectedRoute>
-                  }
-                />
-                <Route
-                  path="/pricing"
-                  element={
-                    <ProtectedRoute>
-                      <Layout showSnackbar={showSnackbar} handleCloseSnackbar={handleCloseSnackbar} snackbar={snackbar}>
-                        <Pricing />
-                      </Layout>
-                    </ProtectedRoute>
-                  }
-                />
-                <Route path="*" element={<NotFound />} />
-              </Routes>
-            </Suspense>
-          </AuthProvider>
-        </BrowserRouter>
-      </ErrorBoundary>
-    </ThemeProvider>
+                } 
+              />
+            </Routes>
+          </main>
+          <Footer />
+        </div>
+      </AuthProvider>
+    </Router>
   );
 }
 

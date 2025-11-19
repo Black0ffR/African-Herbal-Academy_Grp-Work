@@ -13,7 +13,9 @@ dist-ssr
 *.local
 old-src
 new-src
+latest-src
 001
+000
 
 # Editor directories and files
 .vscode/*

@@ -1,197 +1,176 @@
-import React from 'react';
-import { Box, Container, Typography, Button, Paper } from '@mui/material';
-import { Link as RouterLink } from 'react-router-dom';
-import EmailIcon from '@mui/icons-material/Email';
-import GroupIcon from '@mui/icons-material/Group';
-import BookIcon from '@mui/icons-material/Book';
-import { useAuth } from '../context/useAuth';
+import { useState } from 'react';
+import { useAuth } from '../hooks/useAuth';
+import CourseCard from '../components/CourseCard';
+import { herbalCourses, categories } from '../data/herbalCourses';
+import './Home.css';
 
-const HeroSection = () => (
-  <Box
-    sx={{
-      minHeight: '65vh',
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'center',
-      flexDirection: 'column',
-      textAlign: 'center',
-      color: '#FFFFFF',
-      width: '100%',
-      py: 12,
-    }}
-    role="banner"
-    aria-label="Hero banner for RareKez Consultation Hub"
-  >
-    <Container maxWidth="md">
-      <Typography
-        variant="h1"
-        data-testid="hero-title"
-        sx={{
-          mb: 4,
-          fontSize: { xs: '2.5rem', sm: '3.5rem', md: '4.5rem' },
-          fontWeight: 800,
-          lineHeight: 1.1,
-          textShadow: '2px 2px 8px rgba(0,0,0,0.7)',
-          color: '#FFFFFF',
-        }}
-      >
-        Welcome to RareKez Consultation Hub
-      </Typography>
-      <Typography
-        variant="h5"
-        sx={{
-          mb: 4,
-          fontSize: { xs: '1.2rem', sm: '1.5rem', md: '1.8rem' },
-          fontWeight: 400,
-          lineHeight: 1.4,
-          textShadow: '1px 1px 4px rgba(0,0,0,0.7)',
-          color: '#FFFFFF',
-        }}
-      >
-        Your Strategic Partner for Product Excellence and Business Growth
-      </Typography>
-      <Box sx={{ display: 'flex', flexDirection: { xs: 'column', sm: 'row' }, gap: 2, justifyContent: 'center', alignItems: 'center', mt: 3 }}>
-        <Button
-          variant="contained"
-          component={RouterLink}
-          to="/contact"
-          size="large"
-          startIcon={<EmailIcon sx={{ color: '#FFFFFF' }} aria-hidden="true" />}
-          sx={{
-            backgroundColor: '#6B7280',
-            color: '#FFFFFF',
-            border: '1px solid #6B7280',
-            px: 4,
-            py: 2,
-            fontSize: '1.1rem',
-            '&:hover': {
-              backgroundColor: '#4B5563',
-              borderColor: '#4B5563',
-              boxShadow: '0 1px 3px rgba(0,0,0,0.05)',
-            },
-          }}
-          aria-label="Contact us for web development services"
-        >
-          Contact Us
-        </Button>
-        <Button
-          variant="outlined"
-          component={RouterLink}
-          to="/insights"
-          size="large"
-          startIcon={<BookIcon sx={{ color: '#FFFFFF' }} aria-hidden="true" />}
-          sx={{
-            backgroundColor: 'transparent',
-            color: '#FFFFFF',
-            border: '2px solid #FFFFFF',
-            px: 4,
-            py: 2,
-            fontSize: '1.1rem',
-            '&:hover': {
-              backgroundColor: 'rgba(255, 255, 255, 0.1)',
-              borderColor: '#F9FAFB',
-            },
-          }}
-          aria-label="View insights and articles"
-        >
-          View Insights
-        </Button>
-      </Box>
-    </Container>
-  </Box>
-);
-const WelcomeCard = () => {
-  const { user, logout } = useAuth();
-  return (
-    <Paper sx={{ p: { xs: 2, md: 4 }, mb: 4, backgroundColor: 'rgba(255, 255, 255, 0.95)', backdropFilter: 'blur(10px)' }}>
-      <Box sx={{ display: 'flex', flexDirection: { xs: 'column', sm: 'row' }, alignItems: 'center', gap: 3 }}>
-        <Box sx={{ flex: 1 }}>
-          <Typography variant="h4" gutterBottom sx={{ color: '#000000' }}>
-            Welcome back, {user?.firstName || 'User'}!
-          </Typography>
-          <Typography variant="body1" paragraph sx={{ color: '#6B7280' }}>
-            You have successfully logged in to the RareKez Consultation Hub. Explore our strategic insights, 
-            consulting services, and connect with our team to drive your business forward.
-          </Typography>
-          <Typography variant="body2" sx={{ color: '#6B7280' }}>
-            <strong>Member since:</strong> {user?.createdAt ? new Date(user.createdAt).toLocaleDateString() : 'N/A'}
-          </Typography>
-        </Box>
-        <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2, alignItems: 'center' }}>
-          <Button
-            variant="contained"
-            component={RouterLink}
-            to="/users"
-            size="large"
-            startIcon={<GroupIcon />}
-            sx={{
-              backgroundColor: '#6B7280',
-              color: '#FFFFFF',
-              px: 3,
-              '&:hover': {
-                backgroundColor: '#4B5563',
-              },
-            }}
-          >
-            View All Users
-          </Button>
-          <Button
-            variant="outlined"
-            color="error"
-            onClick={logout}
-            size="large"
-            sx={{ px: 3 }}
-          >
-            Logout
-          </Button>
-        </Box>
-      </Box>
-    </Paper>
-  );
-};
 const Home = () => {
-  const { user } = useAuth();
+  const { enrollCourse, isAuthenticated } = useAuth();
+  const [selectedCategory, setSelectedCategory] = useState('All Courses');
+  const [searchTerm, setSearchTerm] = useState('');
+
+  const handleEnroll = (courseId) => {
+    const result = enrollCourse(courseId);
+    if (result.success) {
+      alert('Successfully enrolled in course!');
+    } else {
+      alert(result.error || 'Failed to enroll');
+    }
+  };
+
+  const filteredCourses = herbalCourses.filter(course => {
+    const matchesCategory = selectedCategory === 'All Courses' || course.category === selectedCategory;
+    const matchesSearch = course.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                         course.description.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                         course.instructor.toLowerCase().includes(searchTerm.toLowerCase());
+    return matchesCategory && matchesSearch;
+  });
+
   return (
-    <Box>
-      {user && <WelcomeCard />}
-      <HeroSection />
-      {}
-      <Container maxWidth="md" sx={{ py: 6 }}>
-        <Typography 
-          variant="h3" 
-          textAlign="center" 
-          sx={{ mb: 4, color: '#FFFFFF', textShadow: '1px 1px 4px rgba(0,0,0,0.7)' }}
-        >
-          Our Services
-        </Typography>
-        <Box sx={{ display: 'flex', flexDirection: { xs: 'column', md: 'row' }, gap: 3, mt: 4 }}>
-          <Paper sx={{ p: 3, flex: 1, textAlign: 'center', backgroundColor: 'rgba(255, 255, 255, 0.9)' }}>
-            <Typography variant="h6" gutterBottom sx={{ color: '#000000' }}>
-              Strategy Consulting
-            </Typography>
-            <Typography variant="body2" sx={{ color: '#6B7280' }}>
-              Transform your business with outcome-driven strategies and OKR implementation.
-            </Typography>
-          </Paper>
-          <Paper sx={{ p: 3, flex: 1, textAlign: 'center', backgroundColor: 'rgba(255, 255, 255, 0.9)' }}>
-            <Typography variant="h6" gutterBottom sx={{ color: '#000000' }}>
-              Product Discovery
-            </Typography>
-            <Typography variant="body2" sx={{ color: '#6B7280' }}>
-              Uncover real customer needs through structured workshops and validation techniques.
-            </Typography>
-          </Paper>
-          <Paper sx={{ p: 3, flex: 1, textAlign: 'center', backgroundColor: 'rgba(255, 255, 255, 0.9)' }}>
-            <Typography variant="h6" gutterBottom sx={{ color: '#000000' }}>
-              Executive Coaching
-            </Typography>
-            <Typography variant="body2" sx={{ color: '#6B7280' }}>
-              Leadership alignment and strategic execution guidance for C-level executives.
-            </Typography>
-          </Paper>
-        </Box>
-      </Container>
-    </Box>
+    <div className="home-page">
+      <section className="hero-section">
+        <div className="hero-overlay"></div>
+        <div className="container hero-content">
+          <h1 className="hero-title">
+            Discover the Ancient Wisdom of
+            <span className="highlight"> African Herbal Medicine</span>
+          </h1>
+          <p className="hero-subtitle">
+            Learn traditional healing practices, rare medicinal herbs, and holistic wellness from expert practitioners
+          </p>
+          <div className="hero-cta">
+            <a href="#courses" className="btn btn-primary btn-lg">
+              Explore Courses
+            </a>
+            {!isAuthenticated && (
+              <a href="/signup" className="btn btn-outline btn-lg">
+                Start Learning Free
+              </a>
+            )}
+          </div>
+          <div className="hero-stats">
+            <div className="stat">
+              <strong>12+</strong>
+              <span>Expert Courses</span>
+            </div>
+            <div className="stat">
+              <strong>100+</strong>
+              <span>Herbal Remedies</span>
+            </div>
+            <div className="stat">
+              <strong>50+</strong>
+              <span>Lessons</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="features-section">
+        <div className="container">
+          <h2 className="section-title">Why Choose African Herbal Academy</h2>
+          <div className="features-grid">
+            <div className="feature-card">
+              <div className="feature-icon">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                  <path d="M2 17l10 5 10-5M2 12l10 5 10-5"/>
+                </svg>
+              </div>
+              <h3>Expert Instructors</h3>
+              <p>Learn from experienced herbalists, traditional healers, and medical professionals</p>
+            </div>
+            <div className="feature-card">
+              <div className="feature-icon">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                  <circle cx="9" cy="7" r="4"/>
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+                </svg>
+              </div>
+              <h3>Traditional Knowledge</h3>
+              <p>Authentic African herbal wisdom passed down through generations</p>
+            </div>
+            <div className="feature-card">
+              <div className="feature-icon">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <circle cx="12" cy="12" r="10"/>
+                  <polyline points="12 6 12 12 16 14"/>
+                </svg>
+              </div>
+              <h3>Learn at Your Pace</h3>
+              <p>Self-paced courses with lifetime access to all materials</p>
+            </div>
+            <div className="feature-card">
+              <div className="feature-icon">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                  <polyline points="14 2 14 8 20 8"/>
+                  <line x1="16" y1="13" x2="8" y2="13"/>
+                  <line x1="16" y1="17" x2="8" y2="17"/>
+                  <polyline points="10 9 9 9 8 9"/>
+                </svg>
+              </div>
+              <h3>Comprehensive Content</h3>
+              <p>Detailed lessons, practical guides, and downloadable resources</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="courses-section" id="courses">
+        <div className="container">
+          <h2 className="section-title">Explore Our Courses</h2>
+          
+          <div className="course-controls">
+            <div className="search-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <circle cx="11" cy="11" r="8"/>
+                <path d="m21 21-4.35-4.35"/>
+              </svg>
+              <input
+                type="text"
+                placeholder="Search courses..."
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+              />
+            </div>
+            
+            <div className="category-filter">
+              {categories.map(category => (
+                <button
+                  key={category}
+                  className={`filter-btn ${selectedCategory === category ? 'active' : ''}`}
+                  onClick={() => setSelectedCategory(category)}
+                >
+                  {category}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {filteredCourses.length > 0 ? (
+            <div className="courses-grid">
+              {filteredCourses.map(course => (
+                <CourseCard
+                  key={course.id}
+                  course={course}
+                  onEnroll={handleEnroll}
+                />
+              ))}
+            </div>
+          ) : (
+            <div className="no-results">
+              <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <circle cx="11" cy="11" r="8"/>
+                <path d="m21 21-4.35-4.35"/>
+              </svg>
+              <p>No courses found matching your criteria</p>
+            </div>
+          )}
+        </div>
+      </section>
+    </div>
   );
 };
+
 export default Home;

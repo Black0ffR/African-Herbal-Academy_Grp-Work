@@ -1,0 +1,363 @@
+.course-detail-page {
+  min-height: 100vh;
+  background-color: var(--black);
+}
+
+.course-header {
+  position: relative;
+  background: linear-gradient(135deg, var(--army-green-dark), var(--gray-dark));
+  background-image: 
+    linear-gradient(135deg, rgba(29, 52, 32, 0.92), rgba(42, 42, 42, 0.92)),
+    url('/imgs/herbal_plants_2.jpg');
+  background-size: cover;
+  background-position: center;
+  padding: 3rem 0;
+  border-bottom: 2px solid var(--army-green);
+}
+
+.course-header-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at bottom left, rgba(45, 74, 43, 0.4), transparent 70%);
+}
+
+.course-header-content {
+  position: relative;
+  z-index: 1;
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  font-size: 0.9rem;
+  color: var(--gray-light);
+}
+
+.breadcrumb a {
+  color: var(--army-green-light);
+  transition: color 0.3s ease;
+}
+
+.breadcrumb a:hover {
+  color: var(--white);
+}
+
+.course-detail-title {
+  font-size: 2.75rem;
+  margin-bottom: 1.5rem;
+  color: var(--white);
+  max-width: 900px;
+}
+
+.course-meta-info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  font-size: 0.95rem;
+}
+
+.meta-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--gray-light);
+}
+
+.meta-item svg {
+  color: var(--army-green-light);
+}
+
+.meta-item.level-beginner {
+  color: #34d399;
+  font-weight: 600;
+}
+
+.meta-item.level-intermediate {
+  color: #fbbf24;
+  font-weight: 600;
+}
+
+.meta-item.level-advanced {
+  color: #ef4444;
+  font-weight: 600;
+}
+
+.course-detail-container {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 3rem;
+  padding: 3rem 1rem;
+}
+
+.course-main {
+  min-width: 0;
+}
+
+.course-image-section {
+  position: relative;
+  width: 100%;
+  height: 400px;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 2rem;
+  border: 1px solid var(--gray-medium);
+}
+
+.course-image-section img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pro-badge-large {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: linear-gradient(135deg, var(--army-green), var(--army-green-light));
+  color: var(--white);
+  padding: 0.75rem 1.5rem;
+  border-radius: 30px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  box-shadow: var(--shadow-lg);
+}
+
+.course-section {
+  margin-bottom: 3rem;
+}
+
+.course-section h2 {
+  font-size: 1.75rem;
+  margin-bottom: 1.5rem;
+  color: var(--white);
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid var(--army-green);
+}
+
+.course-full-description,
+.course-short-description {
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: var(--gray-light);
+}
+
+.login-prompt {
+  background-color: var(--gray-dark);
+  padding: 2rem;
+  border-radius: 12px;
+  text-align: center;
+  margin-top: 2rem;
+  border: 1px solid var(--gray-medium);
+}
+
+.login-prompt p {
+  margin-bottom: 1.5rem;
+  color: var(--white);
+  font-size: 1.05rem;
+}
+
+.lessons-list {
+  background-color: var(--gray-dark);
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--gray-medium);
+}
+
+.lesson-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--gray-medium);
+  transition: background-color 0.3s ease;
+}
+
+.lesson-item:last-child {
+  border-bottom: none;
+}
+
+.lesson-item:hover {
+  background-color: var(--gray-medium);
+}
+
+.lesson-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background-color: var(--army-green);
+  color: var(--white);
+  border-radius: 50%;
+  font-weight: 600;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+
+.lesson-title {
+  flex: 1;
+  color: var(--white);
+  font-size: 1rem;
+}
+
+.lesson-icon {
+  flex-shrink: 0;
+  color: var(--army-green);
+}
+
+.lesson-icon.locked {
+  color: var(--gray-light);
+}
+
+.instructor-card {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  background-color: var(--gray-dark);
+  padding: 2rem;
+  border-radius: 12px;
+  border: 1px solid var(--gray-medium);
+}
+
+.instructor-avatar {
+  width: 80px;
+  height: 80px;
+  background: linear-gradient(135deg, var(--army-green-dark), var(--army-green));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--white);
+  flex-shrink: 0;
+}
+
+.instructor-info h3 {
+  font-size: 1.35rem;
+  margin-bottom: 0.5rem;
+  color: var(--white);
+}
+
+.instructor-info p {
+  color: var(--gray-light);
+  margin: 0;
+}
+
+.course-sidebar {
+  position: sticky;
+  top: 100px;
+  height: fit-content;
+}
+
+.enrollment-card {
+  background-color: var(--gray-dark);
+  border-radius: 12px;
+  border: 1px solid var(--gray-medium);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+
+.pro-banner {
+  background: linear-gradient(135deg, var(--army-green), var(--army-green-light));
+  color: var(--white);
+  padding: 1rem;
+  text-align: center;
+  font-weight: 600;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.enrollment-actions {
+  padding: 2rem;
+}
+
+.enroll-btn {
+  width: 100%;
+  padding: 1rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.enrolled-status {
+  text-align: center;
+}
+
+.enrolled-status svg {
+  color: var(--army-green);
+  margin-bottom: 1rem;
+}
+
+.enrolled-status p {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--army-green-light);
+  margin-bottom: 1.5rem;
+}
+
+.course-includes {
+  padding: 2rem;
+  border-top: 1px solid var(--gray-medium);
+}
+
+.course-includes h4 {
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+  color: var(--white);
+}
+
+.course-includes ul {
+  list-style: none;
+  padding: 0;
+}
+
+.course-includes li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+  color: var(--gray-light);
+  font-size: 0.95rem;
+}
+
+.course-includes li svg {
+  color: var(--army-green);
+  flex-shrink: 0;
+}
+
+@media (max-width: 1024px) {
+  .course-detail-container {
+    grid-template-columns: 1fr;
+  }
+  
+  .course-sidebar {
+    position: static;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .course-detail-title {
+    font-size: 2rem;
+  }
+  
+  .course-meta-info {
+    gap: 1rem;
+  }
+  
+  .course-image-section {
+    height: 250px;
+  }
+  
+  .course-section h2 {
+    font-size: 1.5rem;
+  }
+}

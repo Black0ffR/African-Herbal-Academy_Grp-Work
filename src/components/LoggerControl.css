@@ -1,0 +1,123 @@
+.logger-control {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #1A1A1A;
+  border: 2px solid #2D4A2B;
+  border-radius: 10px;
+  padding: 15px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 250px;
+}
+
+.logger-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #333;
+}
+
+.status-indicator {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+.status-indicator.active {
+  background: #4CAF50;
+}
+
+.status-indicator.inactive {
+  background: #f44336;
+  animation: none;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.status-text {
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.logger-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.btn-logger {
+  flex: 1;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 5px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background: #2D4A2B;
+  color: #fff;
+  min-width: 70px;
+}
+
+.btn-logger:hover:not(:disabled) {
+  background: #3a5f38;
+  transform: translateY(-2px);
+  box-shadow: 0 2px 8px rgba(45, 74, 43, 0.4);
+}
+
+.btn-logger:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn-logger:disabled {
+  background: #333;
+  color: #666;
+  cursor: not-allowed;
+}
+
+.btn-logger.download {
+  background: #4CAF50;
+}
+
+.btn-logger.download:hover:not(:disabled) {
+  background: #45a049;
+}
+
+.btn-logger.clear {
+  background: #f44336;
+}
+
+.btn-logger.clear:hover:not(:disabled) {
+  background: #da190b;
+}
+
+@media (max-width: 768px) {
+  .logger-control {
+    bottom: 10px;
+    right: 10px;
+    left: 10px;
+    min-width: auto;
+  }
+
+  .logger-actions {
+    flex-direction: column;
+  }
+
+  .btn-logger {
+    width: 100%;
+  }
+}
